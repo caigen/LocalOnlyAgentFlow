@@ -1,0 +1,47 @@
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Build outputs
+**/bin/
+**/obj/
+**/out/
+**/publish/
+
+# Node
+**/node_modules/
+**/dist/
+web-ui/dist/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+*.userprefs
+.idea/
+
+# Documentation
+**/*.md
+!README.md
+docs/
+design/
+
+# Test
+**/TestResults/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
+*.swp
+
+# Model files (exclude from Docker image - too large)
+bundled-models/
+**/models/*.gguf
+**/models/*.bin
+src/LocalOnlyAgentFlow.API/models/

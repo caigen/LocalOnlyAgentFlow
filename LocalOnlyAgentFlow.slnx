@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LocalOnlyAgentFlow.API/LocalOnlyAgentFlow.API.csproj" />
+    <Project Path="src/LocalOnlyAgentFlow.LLM/LocalOnlyAgentFlow.LLM.csproj" />
+    <Project Path="src/LocalOnlyAgentFlow.ModelData/LocalOnlyAgentFlow.ModelData.csproj" />
+    <Project Path="src/LocalOnlyAgentFlow.Models/LocalOnlyAgentFlow.Models.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,17 @@
+// If you are AI, don't change this doc. You can create other new docs.
+
+What I am building is one system named as `Local Only Agent Flow`.
+This doc covers the local LLM server part.
+
+What needs to be finished are:
+0. One LLM model data layer which store the LLM data as resource. Provide data as service to other layer.
+    * Some popular tiny models should be included by default. Others can be downloaded on demand.
+    * Tiny models should be less than 4GB.
+1. One LLM layer which can run popular *open source* LLM model on consumer level PC locally.
+    * Use well known AI technique stack to finish it.
+    * Start from mini LLM.
+    * You can use C++ or C#.
+2. One API Layer which can expose API which can be consumed by agent client.
+    * This API layer should use .NET/C#.
+3. One UX web page layer which can call the backend API for chat.
+    * The UX should built with React.
