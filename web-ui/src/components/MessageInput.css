@@ -1,0 +1,45 @@
+.message-input {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.message-input textarea {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: none;
+  transition: border-color 0.2s;
+}
+
+.message-input textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+}
+
+.message-input textarea:disabled {
+  background-color: var(--surface);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.message-input button {
+  padding: 12px 24px;
+  white-space: nowrap;
+  height: fit-content;
+}
+
+@media (max-width: 768px) {
+  .message-input {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .message-input button {
+    width: 100%;
+  }
+}

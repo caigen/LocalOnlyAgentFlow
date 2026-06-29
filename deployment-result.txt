@@ -1,0 +1,251 @@
+================================================================================
+LOCAL ONLY AGENT FLOW - AZURE DEPLOYMENT SUMMARY
+================================================================================
+
+DEPLOYMENT STATUS: SUCCESS - UPDATED WITH DOWNLOAD UI
+Deployment Date: June 24, 2026
+Last Updated: June 24, 2026 (Added Model Download UI)
+Initial Deployment Time: ~45 minutes
+Re-deployment Time: ~5 minutes
+
+================================================================================
+APPLICATION ACCESS
+================================================================================
+
+Application URL:
+https://localagentflow-a3vyawuej6wno.nicerock-ee639e03.westus2.azurecontainerapps.io
+
+Status: Running and accessible
+
+================================================================================
+AZURE RESOURCES CREATED
+================================================================================
+
+Resource Group:
+  Name: rg-localagentflow-westus2
+  Location: West US 2
+
+Container Registry:
+  Name: localagentflowacr
+  Login Server: localagentflowacr.azurecr.io
+  Image: localagentflow:latest
+  Image Size: ~500 MB (without models)
+  Note: Old registry (localagentflowacr5023) was deleted with East US resources
+
+Container App:
+  Name: localagentflow-a3vyawuej6wno
+  Environment: localagentflow-env-a3vyawuej6wno
+
+Log Analytics Workspace:
+  Name: localagentflow-logs-a3vyawuej6wno
+
+================================================================================
+CONFIGURATION
+================================================================================
+
+Container Specifications:
+  CPU Cores: 2.0
+  Memory: 4.0 GB
+  Min Replicas: 1
+  Max Replicas: 3
+  Auto-scaling: Enabled
+
+Port Configuration:
+  Container Port: 8080
+  Protocol: HTTPS
+
+================================================================================
+IMPORTANT NOTES
+================================================================================
+
+⚠️ MODELS NOT INCLUDED IN DOCKER IMAGE
+The Docker image does NOT contain the ~9 GB of bundled model files.
+
+Users will need to:
+- Download models on-demand through the UI when first selecting a model
+- Models will be downloaded from HuggingFace servers
+
+Bundled Models (available for download):
+1. Qwen2.5 0.5B Instruct Q4 (0.5B parameters)
+2. TinyLlama 1.1B Chat Q4 (1.1B parameters)
+3. Phi-3 Mini 4K Q4 (3.8B parameters)
+4. Llama 3.2 1B Instruct Q4 (1B parameters)
+5. Gemma 2 2B Instruct Q4 (2B parameters)
+6. Mistral 7B Instruct v0.3 Q4 (7B parameters)
+
+================================================================================
+FEATURES DEPLOYED
+================================================================================
+
+✅ On-Demand Model Downloads (NEW!)
+   - Explicit "Download Models" button in UI
+   - Download progress tracking per model
+   - Sequential downloads to avoid system overload
+   - Shows download status: downloading, completed, or failed
+   - Displays model sizes in GB before download
+   - Only allows chat after models are downloaded
+
+✅ Multi-Model Comparison
+   - Select multiple models using checkboxes
+   - Send same message to all selected models simultaneously
+   - View responses side-by-side with model names
+
+✅ Improved UX
+   - Card-based model selection interface
+   - Visual feedback for selected models
+   - Responsive design for different screen sizes
+
+✅ Token Management
+   - Context Size: 8192 tokens
+   - Max Response: 4096 tokens
+   - Truncation warnings and token counters
+
+✅ Chat Features
+   - Clear Chat button
+   - Change Models button
+   - Markdown rendering for responses
+   - Error handling per model
+
+================================================================================
+USEFUL COMMANDS
+================================================================================
+
+View Application Logs:
+az containerapp logs show \
+  --name localagentflow-a3vyawuej6wno \
+  --resource-group rg-localagentflow-westus2 \
+  --follow
+
+List All Resources:
+az resource list \
+  --resource-group rg-localagentflow-westus2 \
+  --output table
+
+Container App Status:
+az containerapp show \
+  --name localagentflow-a3vyawuej6wno \
+  --resource-group rg-localagentflow-westus2 \
+  --query "properties.{Status:provisioningState,URL:configuration.ingress.fqdn}"
+
+Restart Container App:
+az containerapp revision restart \
+  --name localagentflow-a3vyawuej6wno \
+  --resource-group rg-localagentflow-westus2
+
+Scale Container App:
+az containerapp update \
+  --name localagentflow-a3vyawuej6wno \
+  --resource-group rg-localagentflow-westus2 \
+  --min-replicas 1 \
+  --max-replicas 5
+
+Delete All Resources (cleanup):
+az group delete \
+  --name rg-localagentflow-westus2 \
+  --yes \
+  --no-wait
+
+================================================================================
+DEPLOYMENT TIMELINE
+================================================================================
+
+1. Prerequisites & Authentication
+   - Docker Desktop ready
+   - Azure CLI authentication (caigen@outlook.com)
+   - Subscription: Visual Studio Enterprise Subscription
+
+2. Docker Build
+   - Fixed Dockerfile for .slnx file
+   - Excluded bundled-models from image
+   - Build time: ~90 seconds
+   - Final image: ~500 MB
+
+3. Docker Push
+   - Pushed to Azure Container Registry
+   - Duration: ~18 minutes
+   - Image digest: sha256:1129c1e74dd3300d2b7b672db76ad1d5d2041bf7d7edc1fc2c3bed57c75707d7
+
+4. Azure Deployment
+   - Initial attempt in East US failed (capacity issues)
+   - Successfully deployed to West US 2
+   - Duration: ~1.5 minutes
+   - Status: Succeeded
+
+5. Re-deployment with Download UI (June 24, 2026)
+   - Deleted unused East US resource group (rg-localagentflow-1764)
+   - Created new ACR: localagentflowacr
+   - Rebuilt Docker image with download UI features
+   - Build time: ~1 minute
+   - Push time: ~2 minutes
+   - Updated Container App with new image
+   - Latest revision: localagentflow-a3vyawuej6wno--0000001
+   - Status: Running successfully
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+If application doesn't start:
+1. Check logs using the command above
+2. Verify model downloads complete successfully
+3. Check memory limits if loading multiple large models
+
+If models fail to download:
+1. Check internet connectivity from container
+2. Verify HuggingFace API is accessible
+3. Check storage space in container
+
+For performance issues:
+1. Monitor container metrics in Azure Portal
+2. Consider increasing CPU/Memory resources
+3. Adjust min/max replica counts for scaling
+
+================================================================================
+COST INFORMATION
+================================================================================
+
+Estimated monthly cost (approximate):
+- Container App: ~$50-100/month (2 cores, 4GB RAM, 1-3 replicas)
+- Container Registry: ~$5/month (Basic tier)
+- Log Analytics: ~$10-20/month (depends on log volume)
+
+Total estimated: ~$65-125/month
+
+Note: Actual costs depend on usage, scaling, and data transfer.
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. Access the application URL in your browser
+2. Select one or more models from the list using checkboxes
+3. Click "Download Models" button to download selected models
+   - Monitor download progress for each model
+   - Wait for all downloads to complete
+4. Click "Start Chatting" button after downloads complete
+5. Type your message and compare model responses side-by-side
+6. Monitor logs and performance in Azure Portal
+
+================================================================================
+SUPPORT & DOCUMENTATION
+================================================================================
+
+Project Repository: c:\work\LocalOnlyAgentFlow
+Deployment Files: c:\work\LocalOnlyAgentFlow\deploy\azure\
+
+Key Files:
+- Dockerfile: Container configuration
+- deploy/azure/main.bicep: Infrastructure template
+- deploy/azure/deploy.ps1: Deployment automation script
+- deploy/azure/README.md: Detailed deployment guide
+- deploy/azure/CUSTOM-DOMAIN.md: Custom domain configuration
+
+Azure Portal:
+https://portal.azure.com
+
+Resource Group Direct Link:
+https://portal.azure.com/#@/resource/subscriptions/6d319b18-e659-4dbc-9453-ccd1f583a41c/resourceGroups/rg-localagentflow-westus2/overview
+
+================================================================================
+END OF DEPLOYMENT SUMMARY
+================================================================================

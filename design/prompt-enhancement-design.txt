@@ -1,0 +1,24 @@
+// If you are AI, don't change this doc. You can create other new docs.
+
+
+Current Flow:
+User selected multiple models, when chat, the message will be sent to multiple models.
+
+Design to Change:
+
+UX:
+1. User can select one tiny model for prompt enhancement.
+2. User can select one more tiny different model for prompt enhancement reviewer.
+3. [Existing] Use can select multiple models for chat.
+4. When chat, Show the raw prompt, Enhanced prompt, reviewed enhanced prompt, and chat results with multiple models.
+
+E2E flow has 2 views, splited as 2 windows but with same input:
+    * Raw Prompt -> Enhanced Prompt -> Reviewed Prompt -> Chat Result.
+    * Raw Prompt -> Chat Result.
+
+Backend:
+1. Create one component used for prompt enhancement.
+* The LLM role is checking user's prompt and enhance it by identify user's intention and purpose.
+2. Create one component user for promp enhancement review.
+* The LLM role is review raw prompt and enhanced prompt, make sure it makes senses. Do little refinement if needed.
+

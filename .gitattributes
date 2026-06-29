@@ -1,0 +1,2 @@
+# Git LFS tracking for large model files
+# Removed bundled-models from LFS tracking - files too large for GitHub LFS

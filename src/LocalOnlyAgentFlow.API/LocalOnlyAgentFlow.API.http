@@ -1,0 +1,6 @@
+@LocalOnlyAgentFlow.API_HostAddress = http://localhost:5250
+
+GET {{LocalOnlyAgentFlow.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

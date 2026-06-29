@@ -1,0 +1,26 @@
+// If you are AI, Don't Change this doc. You can create new docs.
+
+What We already have:
+* LLM API & LocalOnlyAgentFlow framework and process and chat sample
+
+What I am building is one system named as `Task Manager`:
+1. One task manager which can help user to:
+* create scheduled task or recurring tasks.
+* capture tasks result and monitor task status
+* replay task
+2. The task will use existing LLM API for sample 1st. In future, it can support GHCP CLI task.
+3. Task templates are predefined.  
+    * It can be human language or strcuture json/xml..
+    * Safe applications, cmds are predefined.    
+4. When tasks are created, it saves raw data into MySQL and generate pre-processed data.  
+5. The preprocessed data will be used for executing real task later on scheduled time or recurring time. One long-running job 
+will consume the these tasks data and spawn tasks and execute.
+
+
+How should it be built:
+1. Use SQLLite as storage.   It can used as queue for saving active tasks and also as predefined tasks storage.
+2. Use Layered Design:  
+    * UX for user interaction, it should have standalone tab/page and don't breaking any existing page and behavior.
+    * backend API for task management
+    * mysql stroage layer for persistence and queue simulation.
+3. Use C# language for backend, use React for frontend. Support MSAL auth if possible.
